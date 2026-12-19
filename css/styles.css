@@ -1057,6 +1057,14 @@ ul { list-style: none; }
 }
 
 @media (max-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .player-dock {
+    display: none;
+  }
+
   .event-types-strip { grid-template-columns: 1fr; }
 
   .events-grid { grid-template-columns: 1fr; }
@@ -1072,6 +1080,4 @@ ul { list-style: none; }
 @media (max-width: 520px) {
   .hero { padding: 44px 0 40px; }
   .brand-logo { height: 32px; }
-  .player-thumb { width: 40px; height: 40px; }
-  .player-time { display: none; }
 }
