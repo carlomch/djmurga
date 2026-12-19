@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DJ MURGA | Eventos, Cumpleaños, Bodas y Fiestas</title>
+  <meta name="description" content="DJ Murga para eventos, cumpleaños, bodas, quinceaños y fiestas privadas. Música en vivo sin límites y mixes continuos." />
+
+  <!-- Favicon con tu logo -->
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
+  <!-- Google Fonts: Solo Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="DJ Murga - Inicio">
+        <img
+          src="assets/img/logo.png"
+          alt="DJ Murga"
+          class="brand-logo"
+        />
+      </a>
+
+      <div class="nav-actions">
+        <a href="#contacto" class="btn-outline">Cotizar mi fiesta</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+
+          <p class="hero-eyebrow">DJ para eventos · Cumpleaños · Bodas · Fiestas</p>
+
+          <h1 class="hero-title" id="hero-title">
+            EL DJ QUE HACE INOLVIDABLE TU FIESTA O EVENTO
+          </h1>
+
+          <p class="hero-desc">
+            Llevo la música y la energía perfecta a tu cumpleaños, boda, quinceaños, reunión familiar o evento corporativo. Sesiones personalizadas para que todos tus invitados bailen de principio a fin.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contacto" class="btn-accent">Cotizar mi evento</a>
+            <button class="btn-outline" id="heroPlayBtn" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+              Escuchar Mix Sin Límites
+            </button>
+          </div>
+
+          <ul class="hero-tags" aria-label="Tipos de eventos">
+            <li class="hero-tag">Cumpleaños</li>
+            <li class="hero-tag">Bodas y recepciones</li>
+            <li class="hero-tag">Quinceaños</li>
+            <li class="hero-tag">Eventos corporativos</li>
+            <li class="hero-tag">Fiestas privadas</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <button class="rotating-badge" id="badgePlayBtn" type="button" title="Reproducir mix para tu fiesta" aria-label="Reproducir mix">
+            <svg class="badge-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <path id="circlePath" d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" />
+              </defs>
+              <text fill="#a78bfa" font-size="9.5" letter-spacing="2.2" font-weight="700">
+                <textPath href="#circlePath">PLAY MIX • FIESTAS Y EVENTOS • DJ MURGA • </textPath>
+              </text>
+            </svg>
+            <span class="badge-play">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Imagen exclusiva del Hero -->
+          <figure class="hero-card-img">
+            <img
+              src="assets/img/foto-1-evento.jpg"
+              alt="DJ Murga animando un evento en vivo"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIPOS DE EVENTOS ================= -->
+    <section class="container event-types-section" aria-label="Tipos de eventos">
+      <div class="event-types-strip">
+        <article class="event-type-pill">
+          <div class="event-type-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 12v10H4V12"></path>
+              <path d="M2 7h20v5H2z"></path>
+              <path d="M12 22V7"></path>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </div>
+          <h3>Cumpleaños y Quinceaños</h3>
+          <p>Desde música infantil/juvenil hasta clásicos y hora loca para todas las edades.</p>
+        </article>
+
+        <article class="event-type-pill">
+          <div class="event-type-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+            </svg>
+          </div>
+          <h3>Bodas y Recepciones</h3>
+          <p>Recepción elegante, vals, brindis, baile familiar y fiesta bailable sin pausas.</p>
+        </article>
+
+        <article class="event-type-pill">
+          <div class="event-type-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3>Eventos Corporativos</h3>
+          <p>Aniversarios de empresa, lanzamientos, cenas de fin de año y integraciones.</p>
+        </article>
+
+        <article class="event-type-pill">
+          <div class="event-type-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h3>Fiestas Privadas y Graduaciones</h3>
+          <p>Terraza, casa, jardín o salón: equipo profesional, buen sonido y ambiente total.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section class="section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <figure class="about-image-wrap">
+          <img
+            src="assets/img/foto-2-nebulosa.jpg"
+            alt="DJ Murga retrato artístico"
+          />
+        </figure>
+
+        <div class="about-text">
+          <div class="accent-line" aria-hidden="true"></div>
+          <h2 class="section-title" id="about-title">SIEMPRE SOÑÉ CON SER DJ</h2>
+
+          <p>
+            La música siempre ha sido parte de mi vida y, aunque ser DJ fue un sueño durante muchos años, en 2024 decidí hacerlo realidad. Me formé en la Academia de DJ Niño Azul y desde entonces convertí mi pasión por la música en una experiencia que comparto en cada evento.
+          </p>
+          <p>
+            Hoy cuento con <strong>2 años de experiencia y más de 48 eventos realizados</strong>, entre matrimonios, cumpleaños, fiestas privadas, chicotecas y todo tipo de celebraciones.
+          </p>
+          <p>
+            Como DJ Murga, mi objetivo es crear momentos inolvidables a través de la música, conectar con cada público y adaptar cada sesión a la energía y estilo de tu evento.
+          </p>
+          <p>
+            Desde los primeros temas hasta el último baile, me encargo de que cada celebración tenga su propia esencia y que tú solo te preocupes por disfrutarla.
+          </p>
+
+          <a href="#contacto" class="btn-outline">Consultar disponibilidad</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MIXES SIN LÍMITES ================= -->
+    <section class="section mixes-section" id="mixes" aria-labelledby="mixes-title">
+      <div class="container">
+        <div class="mixes-banner">
+          <figure class="mixes-photo">
+            <img
+              src="assets/img/foto-3-fiesta.jpg"
+              alt="DJ Murga amenizando una fiesta con público celebrando"
+            />
+          </figure>
+
+          <div class="mixes-content">
+            <span class="badge-unlimited">
+              <span class="live-dot" aria-hidden="true"></span> Reproducción continua sin límites
+            </span>
+            <h2 class="mixes-heading" id="mixes-title">MIXES PARA TU FIESTA 24/7</h2>
+            <p>
+              Disfruta de los mixes de DJ Murga sin límites. Dale play y vive la energía de mis sesiones, con música para cada momento, estilo y ocasión. ¡La fiesta nunca termina!
+            </p>
+
+            <div class="playlist-list" id="playlistList" role="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRÓXIMOS EVENTOS ================= -->
+    <section class="section" id="eventos" aria-labelledby="eventos-title">
+      <div class="container">
+        <div class="accent-line" aria-hidden="true"></div>
+        <h2 class="section-title" id="eventos-title">PRÓXIMOS EVENTOS Y FECHAS</h2>
+
+        <div class="events-grid">
+          <!-- Evento real: 26 de diciembre en El Carmen, Chincha -->
+          <article class="event-card">
+            <div class="event-banner">
+              <img src="assets/img/foto-evento.jpg" alt="Evento privado en El Carmen, Chincha" />
+              <div class="event-date-badge">
+                <span class="event-date-day">26</span>
+                <span class="event-date-month">DIC</span>
+              </div>
+            </div>
+            <div class="event-body">
+              <p class="event-venue">Evento privado</p>
+              <h3 class="event-title">CELEBRACIÓN PRIVADA</h3>
+              <p class="event-info">
+                Sesión musical personalizada con una selección especial de temas para disfrutar en familia y con amigos durante toda la noche.
+              </p>
+              <footer class="event-footer">
+                <span class="event-city">📍 El Carmen, Chincha</span>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Placeholder 2: Fecha disponible -->
+          <article class="event-card placeholder">
+            <div class="event-banner">
+              <img src="assets/img/foto-evento.jpg" alt="Fecha disponible" />
+              <div class="event-date-badge">
+                <span class="event-date-day">--</span>
+                <span class="event-date-month">DISP</span>
+              </div>
+              <span class="event-status">Fecha disponible</span>
+            </div>
+            <div class="event-body">
+              <p class="event-venue">Próxima fecha</p>
+              <h3 class="event-title">FECHA DISPONIBLE</h3>
+              <p class="event-info">
+                Espacio reservado para tu próximo evento, boda, cumpleaños o celebración privada.
+              </p>
+              <footer class="event-footer">
+                <span class="event-city">📍 A coordinar</span>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Placeholder 3: Fecha disponible -->
+          <article class="event-card placeholder">
+            <div class="event-banner">
+              <img src="assets/img/foto-evento.jpg" alt="Fecha disponible" />
+              <div class="event-date-badge">
+                <span class="event-date-day">--</span>
+                <span class="event-date-month">DISP</span>
+              </div>
+              <span class="event-status">Fecha disponible</span>
+            </div>
+            <div class="event-body">
+              <p class="event-venue">Próxima fecha</p>
+              <h3 class="event-title">FECHA DISPONIBLE</h3>
+              <p class="event-info">
+                Espacio reservado para tu próximo evento, boda, cumpleaños o celebración privada.
+              </p>
+              <footer class="event-footer">
+                <span class="event-city">📍 A coordinar</span>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REDES SOCIALES ================= -->
+    <section class="section" id="redes" aria-labelledby="redes-title">
+      <div class="container">
+        <div class="accent-line" aria-hidden="true"></div>
+        <h2 class="section-title" id="redes-title">CONECTA CON DJ MURGA</h2>
+
+        <div class="social-wrapper">
+          <figure class="social-visual">
+            <img src="assets/img/foto-4-estudio.jpg" alt="DJ Murga en estudio" />
+            <figcaption class="social-overlay-text">
+              <h3>SÍGUEME EN REDES</h3>
+              <p>Mixes nuevos, ideas para tu fiesta y fechas disponibles.</p>
+            </figcaption>
+          </figure>
+
+          <div class="social-links-grid">
+            <a href="https://www.instagram.com/carlomurga/" target="_blank" rel="noopener" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </span>
+              <span>
+                <strong class="social-name">Instagram</strong>
+                <span class="social-handle">@carlomurga</span>
+              </span>
+            </a>
+
+            <a href="https://www.tiktok.com/@carlo.murga?_r=1&amp;_t=ZS-9CMpW02kJdP" target="_blank" rel="noopener" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                </svg>
+              </span>
+              <span>
+                <strong class="social-name">TikTok</strong>
+                <span class="social-handle">@carlo.murga</span>
+              </span>
+            </a>
+
+            <a href="https://www.youtube.com/channel/UCx_JndfiqlA0FyId6jzS7EQ" target="_blank" rel="noopener" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                </svg>
+              </span>
+              <span>
+                <strong class="social-name">YouTube</strong>
+                <span class="social-handle">DJ Murga</span>
+              </span>
+            </a>
+
+            <a href="https://wa.me/51957856662" target="_blank" rel="noopener" class="social-card">
+              <span class="social-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <span>
+                <strong class="social-name">WhatsApp Directo</strong>
+                <span class="social-handle">+51 957 856 662</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="cta-box" id="contacto" aria-labelledby="cta-title">
+      <div class="container">
+        <h2 id="cta-title">¿PLANEANDO UNA FIESTA, CUMPLEAÑOS O EVENTO?</h2>
+        <p>
+          Cuéntame la fecha, el tipo de celebración y el número de invitados para enviarte una propuesta y disponibilidad al instante.
+        </p>
+        <a href="https://wa.me/51957856662?text=Hola%20DJ%20Murga,%20quiero%20cotizar%20m%C3%BAsica%20para%20mi%20evento%2Ffiesta" target="_blank" rel="noopener" class="btn-accent">
+          Cotizar por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© DJ MURGA · Eventos, Cumpleaños, Bodas y Fiestas.</p>
+      <p>Mixes sin límites · Cobertura para eventos sociales y privados</p>
+    </div>
+  </footer>
+
+  <!-- ================= REPRODUCTOR FIJO SIN LÍMITES ================= -->
+  <aside class="player-dock playing" id="playerDock" aria-label="Reproductor de mixes">
+    <div class="player-progress-bar" id="progressBar" role="slider" aria-label="Progreso de la pista">
+      <div class="player-progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container player-inner">
+      <div class="player-track-info">
+        <img src="assets/img/foto-4-estudio.jpg" alt="Portada Mix" class="player-thumb" id="playerThumb" />
+        <div class="player-titles">
+          <strong class="player-track-name" id="playerTrackName">RECEPCIÓN &amp; CÓCTEL · DJ MURGA</strong>
+          <span class="player-track-sub">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="playerTrackSub">Modo Continuo Sin Límites · Auto-DJ activo</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button class="ctrl-btn" id="shuffleBtn" type="button" title="Aleatorio" aria-label="Aleatorio">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="prevBtn" type="button" title="Anterior" aria-label="Anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="19 20 9 12 19 4 19 20"></polygon>
+            <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"></line>
+          </svg>
+        </button>
+
+        <button class="ctrl-play" id="playPauseBtn" type="button" title="Reproducir / Pausar" aria-label="Reproducir o pausar">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn" id="nextBtn" type="button" title="Siguiente" aria-label="Siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"></line>
+          </svg>
+        </button>
+
+        <button class="ctrl-btn active" id="loopBtn" type="button" title="Bucle infinito Sin Límites" aria-label="Bucle infinito">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-right">
+        <div class="eq-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="player-time" id="playerTime">00:00 / 00:00</span>
+        <div class="volume-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.02" value="0.8" aria-label="Volumen" />
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <audio id="audioEngine" preload="metadata"></audio>
+
+  <!-- JS Principal -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
