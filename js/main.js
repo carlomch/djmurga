@@ -1,39 +1,39 @@
 /* =========================================================
-   DJ MURGA - LÓGICA DEL REPRODUCTOR SIN LÍMITES Y UI
+   DJ MURGA - REPRODUCTOR OCULTO DE SOUNDCLOUD + UI
    ========================================================= */
 
-const MIXES = [
+/**
+ * CONFIGURA AQUÍ TUS MIXES DE SOUNDCLOUD
+ * Reemplaza cada `url` por el enlace público de tu mix en SoundCloud.
+ */
+const SOUNDCLOUD_MIXES = [
   {
     title: "Mix Octubre 2025 · DJ MURGA",
     genre: "Variado",
     duration: "01:04:55",
     cover: "assets/img/foto-4-estudio.jpg",
-    url: "assets/music/mix_octubre_2025.mp3",
-    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    url: "https://soundcloud.com/carlo-murga-chavez/mix_octubre_2025-2?si=7843e7fac85c44af9db9324c1e4996de&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
   },
   {
     title: "Top Enero 2026 · DJ MURGA",
     genre: "Latin",
     duration: "31:58",
     cover: "assets/img/foto-3-fiesta.jpg",
-    url: "assets/music/mix_verano_2026.mp3",
-    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+    url: "https://soundcloud.com/carlo-murga-chavez/mix_verano_2026-3?si=651bc828c1474d23a0b73a1a92358214&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
   },
   {
-    title: "Susent Reggae · DJ MURGA",
+    title: "Susent Reggea · DJ MURGA",
     genre: "Reggae",
     duration: "22:46",
     cover: "assets/img/foto-evento.jpg",
-    url: "assets/music/mix_sunset_reggae.mp3",
-    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    url: "https://soundcloud.com/carlo-murga-chavez/mix_sunset_reggae-4?si=dc738b814d4b41c586e55c99eb94e30a&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
   },
   {
     title: "Latin pop · DJ MURGA",
     genre: "Latin pop",
     duration: "59:39",
     cover: "assets/img/foto-2-nebulosa.jpg",
-    url: "assets/music/mix_latin_pop.mp3",
-    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    url: "https://soundcloud.com/carlo-murga-chavez/mix_latin_pop-1?si=e566d73889104bd79b08daa29531ffa2&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
   }
 ];
 
@@ -41,9 +41,11 @@ let currentTrackIndex = 0;
 let isPlaying = false;
 let isLoopUnlimited = true;
 let isShuffle = false;
+let scWidget = null;
+let scReady = false;
 
 /* Elementos del DOM */
-const audio = document.getElementById('audioEngine');
+const scIframe = document.getElementById('scWidget');
 const playPauseBtn = document.getElementById('playPauseBtn');
 const playIcon = document.getElementById('playIcon');
 const prevBtn = document.getElementById('prevBtn');
@@ -66,7 +68,7 @@ const playerThumb = document.getElementById('playerThumb');
 function renderPlaylist() {
   playlistList.innerHTML = '';
 
-  MIXES.forEach((mix, index) => {
+  SOUNDCLOUD_MIXES.forEach((mix, index) => {
     const item = document.createElement('div');
     item.className = 'playlist-item' + (index === currentTrackIndex ? ' active' : '');
     item.setAttribute('role', 'listitem');
@@ -82,7 +84,7 @@ function renderPlaylist() {
         </span>
         <div>
           <div class="playlist-name">${mix.title}</div>
-          <div class="playlist-meta">${mix.genre} · Sin límites</div>
+          <div class="playlist-meta">${mix.genre}</div>
         </div>
       </div>
       <div class="playlist-duration">${mix.duration}</div>
@@ -94,56 +96,52 @@ function renderPlaylist() {
 }
 
 /* =========================================================
-   CONTROL DE PISTAS Y AUDIO
+   CONTROL DE PISTAS EN SOUNDCLOUD
    ========================================================= */
 function loadTrack(index, autoplay = true) {
-  currentTrackIndex = (index + MIXES.length) % MIXES.length;
-  const mix = MIXES[currentTrackIndex];
-
-  audio.src = mix.url;
-  audio.dataset.fallback = mix.fallbackUrl || '';
+  currentTrackIndex = (index + SOUNDCLOUD_MIXES.length) % SOUNDCLOUD_MIXES.length;
+  const mix = SOUNDCLOUD_MIXES[currentTrackIndex];
 
   playerTrackName.textContent = mix.title;
-  playerTrackSub.textContent = `${mix.genre} · Reproducción continua sin límites`;
+  playerTrackSub.textContent = mix.genre;
   playerThumb.src = mix.cover;
 
-  renderPlaylist();
-
-  if (autoplay) {
-    playAudio();
-  }
-}
-
-function playAudio() {
-  const playPromise = audio.play();
-  if (playPromise !== undefined) {
-    playPromise
-      .then(() => {
-        isPlaying = true;
-        updatePlayUI();
-      })
-      .catch(() => {
-        if (audio.dataset.fallback && audio.src !== audio.dataset.fallback) {
-          audio.src = audio.dataset.fallback;
-          audio.play().then(() => {
-            isPlaying = true;
-            updatePlayUI();
-          }).catch(() => {
-            isPlaying = true;
-            updatePlayUI();
-          });
-        } else {
+  if (scWidget && scReady) {
+    scWidget.load(mix.url, {
+      auto_play: autoplay,
+      show_artwork: false,
+      callback: () => {
+        if (autoplay) {
           isPlaying = true;
           updatePlayUI();
         }
-      });
+      }
+    });
+  } else if (scIframe) {
+    const encoded = encodeURIComponent(mix.url);
+    scIframe.src = `https://w.soundcloud.com/player/?url=${encoded}&color=%236d28d9&auto_play=${autoplay}&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`;
+    isPlaying = autoplay;
+    updatePlayUI();
   }
+
+  renderPlaylist();
 }
 
-function pauseAudio() {
-  audio.pause();
-  isPlaying = false;
-  updatePlayUI();
+function togglePlay() {
+  if (!scWidget || !scReady) {
+    loadTrack(currentTrackIndex, true);
+    return;
+  }
+
+  if (isPlaying) {
+    scWidget.pause();
+    isPlaying = false;
+    updatePlayUI();
+  } else {
+    scWidget.play();
+    isPlaying = true;
+    updatePlayUI();
+  }
 }
 
 function updatePlayUI() {
@@ -166,17 +164,67 @@ function formatTime(sec) {
 }
 
 /* =========================================================
-   EVENTOS DEL REPRODUCTOR
+   INICIALIZAR SOUNDCLOUD WIDGET API (OCULTO)
    ========================================================= */
-playPauseBtn.addEventListener('click', () => {
-  if (isPlaying) pauseAudio();
-  else playAudio();
-});
+function initSoundCloudWidget() {
+  if (typeof SC === 'undefined' || !scIframe) return;
+
+  scWidget = SC.Widget(scIframe);
+
+  scWidget.bind(SC.Widget.Events.READY, () => {
+    scReady = true;
+    scWidget.setVolume((parseFloat(volumeSlider.value) || 0.8) * 100);
+
+    const firstMix = SOUNDCLOUD_MIXES[0];
+    if (firstMix && firstMix.url) {
+      scWidget.load(firstMix.url, { auto_play: false });
+    }
+  });
+
+  scWidget.bind(SC.Widget.Events.PLAY, () => {
+    isPlaying = true;
+    updatePlayUI();
+  });
+
+  scWidget.bind(SC.Widget.Events.PAUSE, () => {
+    isPlaying = false;
+    updatePlayUI();
+  });
+
+  scWidget.bind(SC.Widget.Events.PLAY_PROGRESS, (data) => {
+    const pos = data.currentPosition || 0;
+    const dur = data.duration || 0;
+
+    if (dur > 0) {
+      const pct = (pos / dur) * 100;
+      progressFill.style.width = pct + '%';
+      playerTime.textContent = `${formatTime(pos / 1000)} / ${formatTime(dur / 1000)}`;
+    }
+  });
+
+  scWidget.bind(SC.Widget.Events.FINISH, () => {
+    if (isLoopUnlimited) {
+      if (isShuffle) {
+        loadTrack(Math.floor(Math.random() * SOUNDCLOUD_MIXES.length), true);
+      } else {
+        loadTrack(currentTrackIndex + 1, true);
+      }
+    } else {
+      isPlaying = false;
+      updatePlayUI();
+    }
+  });
+}
+
+/* =========================================================
+   EVENTOS DE CONTROLES
+   ========================================================= */
+playPauseBtn.addEventListener('click', togglePlay);
 
 prevBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1, true));
 
 nextBtn.addEventListener('click', () => {
-  if (isShuffle) loadTrack(Math.floor(Math.random() * MIXES.length), true);
+  if (isShuffle) loadTrack(Math.floor(Math.random() * SOUNDCLOUD_MIXES.length), true);
   else loadTrack(currentTrackIndex + 1, true);
 });
 
@@ -190,41 +238,24 @@ shuffleBtn.addEventListener('click', () => {
   shuffleBtn.classList.toggle('active', isShuffle);
 });
 
-audio.addEventListener('timeupdate', () => {
-  if (audio.duration && !isNaN(audio.duration)) {
-    const pct = (audio.currentTime / audio.duration) * 100;
-    progressFill.style.width = pct + '%';
-    playerTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
-  }
-});
-
-audio.addEventListener('error', () => {
-  const fallback = audio.dataset.fallback;
-  if (fallback && audio.src !== fallback) {
-    audio.src = fallback;
-    if (isPlaying) audio.play().catch(() => {});
-  }
-});
-
-audio.addEventListener('ended', () => {
-  if (isLoopUnlimited) {
-    if (isShuffle) loadTrack(Math.floor(Math.random() * MIXES.length), true);
-    else loadTrack(currentTrackIndex + 1, true);
-  } else {
-    pauseAudio();
-  }
-});
-
 progressBar.addEventListener('click', (e) => {
+  if (!scWidget || !scReady) return;
+
   const rect = progressBar.getBoundingClientRect();
-  const ratio = (e.clientX - rect.left) / rect.width;
-  if (audio.duration && !isNaN(audio.duration)) {
-    audio.currentTime = ratio * audio.duration;
-  }
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+
+  scWidget.getDuration((dur) => {
+    if (dur > 0) {
+      scWidget.seekTo(ratio * dur);
+    }
+  });
 });
 
 volumeSlider.addEventListener('input', (e) => {
-  audio.volume = parseFloat(e.target.value);
+  const val = parseFloat(e.target.value);
+  if (scWidget && scReady) {
+    scWidget.setVolume(val * 100);
+  }
 });
 
 /* =========================================================
@@ -245,6 +276,9 @@ document.getElementById('badgePlayBtn').addEventListener('click', () => {
 /* =========================================================
    INICIALIZACIÓN
    ========================================================= */
+window.addEventListener('load', () => {
+  initSoundCloudWidget();
+});
+
 loadTrack(0, false);
 renderPlaylist();
-audio.volume = 0.8;

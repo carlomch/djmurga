@@ -69,6 +69,13 @@
             </button>
           </div>
 
+          <ul class="hero-tags" aria-label="Tipos de eventos">
+            <li class="hero-tag">Cumpleaños</li>
+            <li class="hero-tag">Bodas y recepciones</li>
+            <li class="hero-tag">Quinceaños</li>
+            <li class="hero-tag">Eventos corporativos</li>
+            <li class="hero-tag">Fiestas privadas</li>
+          </ul>
         </div>
 
         <div class="hero-visual">
@@ -88,7 +95,6 @@
             </span>
           </button>
 
-          <!-- Imagen exclusiva del Hero -->
           <figure class="hero-card-img">
             <img
               src="assets/img/foto-1-evento.jpg"
@@ -156,7 +162,6 @@
         <h2 class="section-title" id="eventos-title">PRÓXIMOS EVENTOS Y FECHAS</h2>
 
         <div class="events-grid">
-          <!-- Evento real: 26 de diciembre en El Carmen, Chincha -->
           <article class="event-card">
             <div class="event-banner">
               <img src="assets/img/foto-evento.jpg" alt="Evento privado en El Carmen, Chincha" />
@@ -177,7 +182,6 @@
             </div>
           </article>
 
-          <!-- Placeholder 2: Fecha disponible -->
           <article class="event-card placeholder">
             <div class="event-banner">
               <img src="assets/img/foto-evento.jpg" alt="Fecha disponible" />
@@ -199,7 +203,6 @@
             </div>
           </article>
 
-          <!-- Placeholder 3: Fecha disponible -->
           <article class="event-card placeholder">
             <div class="event-banner">
               <img src="assets/img/foto-evento.jpg" alt="Fecha disponible" />
@@ -224,7 +227,7 @@
       </div>
     </section>
 
-    <!-- ================= MIXES SIN LÍMITES ================= -->
+    <!-- ================= LOS MÁS ESCUCHADOS EN YOUTUBE ================= -->
     <section class="section mixes-section" id="mixes" aria-labelledby="mixes-title">
       <div class="container">
         <div class="mixes-banner">
@@ -243,7 +246,7 @@
       </div>
     </section>
 
-    <!-- ================= CTA / CONTACTO (ARRIBA DE SOBRE MÍ) ================= -->
+    <!-- ================= CTA / CONTACTO ================= -->
     <section class="cta-box" id="contacto" aria-labelledby="cta-title">
       <div class="container">
         <h2 id="cta-title">¿PLANEANDO UNA FIESTA, CUMPLEAÑOS O EVENTO?</h2>
@@ -256,7 +259,7 @@
       </div>
     </section>
 
-    <!-- ================= SOBRE MÍ + REDES SOCIALES (UNIFICADO) ================= -->
+    <!-- ================= SOBRE MÍ + REDES SOCIALES ================= -->
     <section class="section" id="sobre-mi" aria-labelledby="about-title">
       <div class="container about-grid">
         <figure class="about-image-wrap">
@@ -279,7 +282,6 @@
 
           <a href="#contacto" class="btn-outline">Consultar disponibilidad</a>
 
-          <!-- Bloque integrado de redes -->
           <div class="about-social" id="redes">
             <h3 class="about-social-title">CONECTA CON DJ MURGA</h3>
 
@@ -349,7 +351,16 @@
     </div>
   </footer>
 
-  <!-- ================= REPRODUCTOR FIJO SIN LÍMITES ================= -->
+  <!-- ================= IFRAME OCULTO DE SOUNDCLOUD (SOLO AUDIO DE FONDO) ================= -->
+  <iframe
+    id="scWidget"
+    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293&color=%236d28d9&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"
+    style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px;"
+    allow="autoplay"
+    title="SoundCloud Audio Engine"
+  ></iframe>
+
+  <!-- ================= REPRODUCTOR FIJO PERSONALIZADO ================= -->
   <aside class="player-dock playing" id="playerDock" aria-label="Reproductor de mixes">
     <div class="player-progress-bar" id="progressBar" role="slider" aria-label="Progreso de la pista">
       <div class="player-progress-fill" id="progressFill"></div>
@@ -362,7 +373,7 @@
           <strong class="player-track-name" id="playerTrackName">Mix Octubre 2025 · DJ MURGA</strong>
           <span class="player-track-sub">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="playerTrackSub">Modo Continuo Sin Límites · Auto-DJ activo</span>
+            <span id="playerTrackSub">Variado · Sin límites</span>
           </span>
         </div>
       </div>
@@ -424,7 +435,8 @@
     </div>
   </aside>
 
-  <audio id="audioEngine" preload="metadata"></audio>
+  <!-- API oficial de SoundCloud -->
+  <script src="https://w.soundcloud.com/player/api.js" defer></script>
 
   <!-- JS Principal -->
   <script src="js/main.js" defer></script>
