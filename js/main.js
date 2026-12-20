@@ -4,36 +4,36 @@
 
 const MIXES = [
   {
-    title: "RECEPCIÓN & CÓCTEL · Ambiente Social",
-    genre: "Cóctel / Recepción",
-    duration: "04:12",
+    title: "Mix Octubre 2025 · DJ MURGA",
+    genre: "Variado",
+    duration: "01:04:55",
     cover: "assets/img/foto-4-estudio.jpg",
-    url: "assets/music/mix-1-recepcion.mp3",
-    fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    url: "assets/music/mix_octubre_2025.mp3",
+    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
   },
   {
-    title: "CUMPLEAÑOS & CLÁSICOS · Todos Bailan",
-    genre: "Cumpleaños / Clásicos",
-    duration: "05:04",
+    title: "Top Enero 2026 · DJ MURGA",
+    genre: "Latin",
+    duration: "31:58",
     cover: "assets/img/foto-3-fiesta.jpg",
-    url: "assets/music/mix-2-cumpleanos.mp3",
-    fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+    url: "assets/music/mix_verano_2026.mp3",
+    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
   },
   {
-    title: "HORA LOCA & REGGAETÓN · Fiesta Total",
-    genre: "Hora Loca / Latina",
-    duration: "04:48",
+    title: "Susent Reggae · DJ MURGA",
+    genre: "Reggae",
+    duration: "22:46",
     cover: "assets/img/foto-evento.jpg",
-    url: "assets/music/mix-3-hora-loca.mp3",
-    fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+    url: "assets/music/mix_sunset_reggae.mp3",
+    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
   },
   {
-    title: "EDM & REMIXES DE PISTA · Cierre de Fiesta",
-    genre: "EDM / Remixes",
-    duration: "04:30",
+    title: "Latin pop · DJ MURGA",
+    genre: "Latin pop",
+    duration: "59:39",
     cover: "assets/img/foto-2-nebulosa.jpg",
-    url: "assets/music/mix-4-edm-cierre.mp3",
-    fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+    url: "assets/music/mix_latin_pop.mp3",
+    //fallbackUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
   }
 ];
 
