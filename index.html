@@ -351,14 +351,26 @@
     </div>
   </footer>
 
-  <!-- ================= IFRAME OCULTO DE SOUNDCLOUD (SOLO AUDIO DE FONDO) ================= -->
-  <iframe
-    id="scWidget"
-    src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293&color=%236d28d9&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"
-    style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:-9999px;"
-    allow="autoplay"
-    title="SoundCloud Audio Engine"
-  ></iframe>
+  <!-- ================= PANEL DE RESPALDO MÓVIL SOUNDCLOUD ================= -->
+  <div class="sc-engine-wrap" id="scEngineWrap" aria-hidden="true">
+    <div class="sc-engine-hint">
+      <span>🎧 Toca ▶ en el reproductor para activar el audio en tu celular</span>
+      <button type="button" id="scEngineClose" aria-label="Cerrar reproductor">✕</button>
+    </div>
+    <iframe
+      id="scWidget"
+      width="100%"
+      height="166"
+      scrolling="no"
+      frameborder="no"
+      allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood&color=%236d28d9&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+      title="Reproductor SoundCloud DJ Murga"
+    ></iframe>
+  </div>
+
+  <!-- ================= AUDIO HTML5 OPCIONAL (MP3 DIRECTO) ================= -->
+  <audio id="html5Audio" preload="metadata"></audio>
 
   <!-- ================= REPRODUCTOR FIJO PERSONALIZADO ================= -->
   <aside class="player-dock playing" id="playerDock" aria-label="Reproductor de mixes">
